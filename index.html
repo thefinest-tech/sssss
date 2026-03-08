@@ -1,0 +1,162 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8 Mart Kadınlar Günü</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background: linear-gradient(135deg,#ff758c,#ff7eb3,#ffd1dc);
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+.container{
+backdrop-filter: blur(10px);
+background: rgba(255,255,255,0.15);
+padding:60px;
+border-radius:25px;
+box-shadow:0 20px 40px rgba(0,0,0,0.3);
+animation:fadeIn 2s ease;
+max-width:600px;
+}
+
+h1{
+font-size:42px;
+margin-bottom:20px;
+animation:float 3s ease-in-out infinite;
+}
+
+p{
+font-size:19px;
+line-height:1.7;
+margin-bottom:30px;
+}
+
+button{
+padding:15px 35px;
+border:none;
+border-radius:40px;
+font-size:18px;
+background:white;
+color:#ff4e75;
+cursor:pointer;
+transition:0.3s;
+font-weight:bold;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.hiddenMessage{
+display:none;
+margin-top:25px;
+font-size:20px;
+animation:fadeIn 2s ease;
+}
+
+.heart{
+position:absolute;
+font-size:25px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-10vh) scale(1);
+opacity:1;
+}
+100%{
+transform:translateY(110vh) scale(0.5);
+opacity:0;
+}
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(30px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+100%{transform:translateY(0)}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌸 Kadınlar Günün Kutlu Olsun 🌸</h1>
+
+<p>
+Hayata kattığın enerji, gülüşün ve  
+insana iyi gelen o güzel ruhun için...  
+
+Bugün senin günün.  
+Umarım bu küçük sürpriz yüzünde bir gülümseme oluşturur.
+</p>
+
+<button onclick="showMessage()">Küçük Bir Not 💌</button>
+
+<div class="hiddenMessage" id="msg">
+Seni tanıdığım için gerçekten mutluyum.  
+
+Belki her şeyin başındayız ama  
+seninle konuşmak bile günü güzelleştirebiliyor.  
+
+Kadınlar günün kutlu olsun 🌷
+</div>
+
+</div>
+
+<script>
+
+function showMessage(){
+document.getElementById("msg").style.display="block";
+}
+
+function createHeart(){
+
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},5000);
+
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
+```
